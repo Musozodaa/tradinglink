@@ -1,0 +1,261 @@
+fruits = {
+    "яблок": 5,
+    "бананов": 3,
+    "апельсинов": 10,
+    "арбузов": 33
+}
+
+for fruit, count in fruits.items():
+    print(f"За прилавком есть {count} {fruit}")
+
+# Продали 2 яблока
+fruits["яблок"] -= 2
+
+# Ашот Похититель Арбузов украл все арбузы
+fruits["арбузов"] = 0
+
+print("\nПосле происшествий:")
+for fruit, count in fruits.items():
+    print(f"За прилавком осталось {count} {fruit}")
+
+# 2)
+text = input("Введите строку: ").lower()
+char_count = {}
+
+for char in text:
+    char_count[char] = char_count.get(char, 0) + 1
+
+print(char_count)
+
+# 3)
+phone_book = {
+    "Али": "+79001112233",
+    "Мария": "+79004445566",
+    "Иван": "+79007778899"
+}
+
+while True:
+    print("\nВыберите действие:")
+    print("1 - Показать все контакты")
+    print("2 - Добавить контакт")
+    print("3 - Удалить контакт")
+    print("4 - Выйти")
+    
+    choice = input("Ваш выбор: ")
+    
+    if choice == "1":
+        if not phone_book:
+            print("Телефонная книга пуста.")
+        else:
+            for name, phone in phone_book.items():
+                print(f"{name}: {phone}")
+                
+    elif choice == "2":
+        name = input("Введите имя контакта: ")
+        if name in phone_book:
+            print("Контакт с подобным именем уже есть.")
+        else:
+            phone = input("Введите номер телефона: ")
+            phone_book[name] = phone
+            print("Контакт добавлен.")
+            
+    elif choice == "3":
+        name = input("Введите имя контакта для удаления: ")
+        if name in phone_book:
+            del phone_book[name]
+            print("Контакт удалён.")
+        else:
+            print("Такого контакта не существует.")
+            
+    elif choice == "4":
+        print("Выход из программы.")
+        exit()
+    else:
+        print("Некорректный ввод. Введите число от 1 до 4.")
+
+# 4)
+products = {
+    "Ноутбук": {"price": 50000, "sold": 15},
+    "Мышь": {"price": 1000, "sold": 45},
+    "Клавиатура": {"price": 2500, "sold": 30},
+    "Монитор": {"price": 30000, "sold": 8}
+}
+
+most_sold_product = ""
+max_sold = -1
+
+total_revenue = 0
+
+best_revenue_product = ""
+max_revenue = -1
+
+for name, info in products.items():
+    sold = info["sold"]
+    price = info["price"]
+    revenue = price * sold
+    
+    total_revenue += revenue
+    
+    if sold > max_sold:
+        max_sold = sold
+        most_sold_product = name
+        
+    if revenue > max_revenue:
+        max_revenue = revenue
+        best_revenue_product = name
+
+print(f"Самый продаваемый товар: {most_sold_product} (продано {max_sold} шт.)")
+print(f"Общая выручка магазина: {total_revenue}")
+print(f"Товар с наибольшей выручкой: {best_revenue_product} ({max_revenue})")
+
+# 5)
+import string
+
+word_stats = {}
+print("Введите текст (для завершения введите пустую строку):")
+
+while True:
+    line = input()
+    if line == "":
+        break
+    
+    for punct in string.punctuation:
+        line = line.replace(punct, "")
+        
+    words = line.lower().split()
+    for word in words:
+        word_stats[word] = word_stats.get(word, 0) + 1
+
+print(f"Статистика слов: {word_stats}")
+
+# 6)
+from random import randint
+
+shop_name = input("Введите название вашего ларька: ")
+print(f"\n=== CRM система Ларька «{shop_name}» ===")
+
+counter = {
+    "Яблоки": {"max": 20, "current": 10},
+    "Бананы": {"max": 15, "current": 8},
+    "Апельсины": {"max": 15, "current": 8},
+    "Арбузы": {"max": 10, "current": 5}
+}
+
+store = {
+    "Яблоки": {"max": 50, "current": 20},
+    "Бананы": {"max": 40, "current": 15},
+    "Апельсины": {"max": 40, "current": 15},
+    "Арбузы": {"max": 30, "current": 10}
+}
+
+price = {
+    "Яблоки": {"sale_price": 100, "purchase price": 60},
+    "Бананы": {"sale_price": 120, "purchase price": 75},
+    "Апельсины": {"sale_price": 140, "purchase price": 90},
+    "Арбузы": {"sale_price": 300, "purchase price": 180}
+}
+
+money = 1500
+day = 1
+
+while day <= 10:
+    print(f"\n================ ДЕНЬ {day} из 10 ================")
+    print(f"Баланс: {money} руб.")
+    
+    # Ежедневное колебание цен
+    for fruit in price:
+        change = randint(-15, 20)
+        price[fruit]["sale_price"] = max(20, price[fruit]["sale_price"] + change)
+        
+    # Шанс визита Ашота (20%)
+    if randint(1, 100) <= 20:
+        print("\n[ТРЕВОГА!] Подлый Ашот Похититель Арбузов взломал замок днём!")
+        for fruit in counter:
+            if counter[fruit]["current"] > 0:
+                steal_percent = randint(50, 100) / 100
+                stolen = int(counter[fruit]["current"] * steal_percent)
+                counter[fruit]["current"] -= stolen
+                if stolen > 0:
+                    print(f" - Украдено {stolen} шт. ({fruit}) с прилавка!")
+
+    # Цикл действий внутри одного дня
+    while True:
+        print("\n--- Состояние ларька ---")
+        for f in counter:
+            print(f"{f}: на прилавке {counter[f]['current']}/{counter[f]['max']} | "
+                  f"на складе {store[f]['current']}/{store[f]['max']} | "
+                  f"продажа: {price[f]['sale_price']} руб., закупка: {price[f]['purchase price']} руб.")
+        
+        print("\nДействия:")
+        print("1 - Переложить товар со склада на прилавок")
+        print("2 - Закупить товар на склад")
+        print("3 - Торговать и закончить день")
+        
+        cmd = input("Выберите команду: ")
+        
+        if cmd == "1":
+            f_name = input("Какой фрукт переложить (Яблоки/Бананы/Апельсины/Арбузы)? ").capitalize()
+            if f_name in counter:
+                qty = int(input("Сколько штук переложить? "))
+                space_left = counter[f_name]["max"] - counter[f_name]["current"]
+                if qty <= 0:
+                    print("Количество должно быть больше 0.")
+                elif qty > store[f_name]["current"]:
+                    print("Недостаточно товара за прилавком (на складе)!")
+                elif qty > space_left:
+                    print(f"На прилавке поместится только {space_left} шт.!")
+                else:
+                    store[f_name]["current"] -= qty
+                    counter[f_name]["current"] += qty
+                    print(f"Переложено {qty} шт. ({f_name}) на прилавок.")
+            else:
+                print("Такого фрукта нет.")
+                
+        elif cmd == "2":
+            f_name = input("Какой фрукт закупить (Яблоки/Бананы/Апельсины/Арбузы)? ").capitalize()
+            if f_name in store:
+                qty = int(input("Сколько штук закупить? "))
+                cost = qty * price[f_name]["purchase price"]
+                space_left = store[f_name]["max"] - store[f_name]["current"]
+                if qty <= 0:
+                    print("Количество должно быть больше 0.")
+                elif cost > money:
+                    print(f"Недостаточно денег! Нужно {cost} руб., а у вас {money} руб.")
+                elif qty > space_left:
+                    print(f"На складе поместится только {space_left} шт.!")
+                else:
+                    money -= cost
+                    store[f_name]["current"] += qty
+                    print(f"Закуплено {qty} шт. ({f_name}) за {cost} руб. Остаток денег: {money} руб.")
+            else:
+                print("Такого фрукта нет.")
+                
+        elif cmd == "3":
+            daily_income = 0
+            print("\n--- Итоги торговли за день ---")
+            for f in counter:
+                if counter[f]["current"] > 0:
+                    # Шанс продажи (75%)
+                    if randint(1, 100) <= 75:
+                        sold_qty = randint(1, counter[f]["current"])
+                        counter[f]["current"] -= sold_qty
+                        earned = sold_qty * price[f]["sale_price"]
+                        daily_income += earned
+                        print(f"Продано {sold_qty} шт. ({f}) на сумму {earned} руб.")
+                else:
+                    print(f"Товар «{f}» отсутствует на прилавке — продаж не было.")
+            
+            money += daily_income
+            print(f"Заработано за день: {daily_income} руб. Итого баланс: {money} руб.")
+            break
+        else:
+            print("Неизвестная команда.")
+
+    if money <= 0:
+        print("\n[БАНКРОТСТВО] У вас закончились деньги! Пришлось закрыть бизнес и уехать обратно на арбузные плантации.")
+        break
+        
+    day += 1
+
+if day > 10 and money > 0:
+    print(f"\n[ПОБЕДА!] Вы продержались 10 дней! Полиция вычислила подлого Ашота и дала ему большой срок. Ваш капитал: {money} руб.")
