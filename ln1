@@ -1,0 +1,101 @@
+num = int(input("Введите положительное целое число: "))
+total = 0
+
+while num > 0:
+    digit = num % 10
+    total += digit
+    num //= 10
+
+print(total)
+
+# 2)
+count = 0
+
+while True:
+    num = int(input("Введите число: "))
+    if num == 0:
+        break
+    count += 1
+
+print(count)
+
+# 3)
+text = input("Введите строку: ")
+cleaned = text.replace(" ", "").lower()
+
+left = 0
+right = len(cleaned) - 1
+is_palindrome = True
+
+while left < right:
+    if cleaned[left] != cleaned[right]:
+        is_palindrome = False
+        break
+    left += 1
+    right -= 1
+
+if is_palindrome:
+    print("Да, это палиндром")
+else:
+    print("Нет, это не палиндром")
+
+# 4)
+from random import randint
+
+random_num = randint(1, 100)
+
+while True:
+    guess = int(input("Угадайте число от 1 до 100: "))
+    if guess > random_num:
+        print("Меньше")
+    elif guess < random_num:
+        print("Больше")
+    else:
+        print("Угадал!")
+        break
+
+# 5)
+text = input("Введите строку: ")
+vowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯaeiouyAEIOUY"
+result = ""
+i = 0
+
+while i < len(text):
+    if text[i] not in vowels:
+        result += text[i]
+    i += 1
+
+print(result)
+
+# 6)
+symbol = input("Символ: ")
+height = int(input("Высота: "))
+width = int(input("Ширина: "))
+
+row = 0
+while row < height:
+    col = 0
+    line = ""
+    while col < width:
+        line += symbol
+        col += 1
+    print(line)
+    row += 1
+
+# 7)
+symbol = input("Символ: ")
+height = int(input("Высота: "))
+width = int(input("Ширина: "))
+
+row = 0
+while row < height:
+    col = 0
+    line = ""
+    while col < width:
+        if row == 0 or row == height - 1 or col == 0 or col == width - 1:
+            line += symbol
+        else:
+            line += " "
+        col += 1
+    print(line)
+    row += 1
