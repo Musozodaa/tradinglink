@@ -1,0 +1,199 @@
+grades = []
+
+grades.append(5)
+grades.append(4)
+grades.append(3)
+grades.append(5)
+grades.append(2)
+
+print(f"Текущие оценки: {grades}")
+
+# Удаление первой и последней оценки
+grades.pop(0)
+grades.pop(-1)
+
+average = sum(grades) / len(grades)
+print(f"Средний балл: {round(average, 1)}")
+print(f"Итоговые оценки: {grades}")
+
+# 2)
+numbers = [12, 75, 44, 89, 6, 53, 98, 21, 50, 64]
+
+even_numbers = [num for num in numbers if num % 2 == 0]
+greater_than_50 = [num for num in numbers if num > 50]
+
+print(f"Исходный список: {numbers}")
+print(f"Четные числа: {even_numbers}")
+print(f"Числа больше 50: {greater_than_50}")
+
+# 3)
+tasks = []
+
+while True:
+    print("\nМеню:")
+    print("1 - Показать все задачи")
+    print("2 - Добавить задачу")
+    print("3 - Отметить задачу как выполненную (удалить)")
+    print("4 - Выйти")
+    
+    choice = input("Выберите действие: ")
+    
+    if choice == "1":
+        if not tasks:
+            print("Список задач пуст.")
+        else:
+            print("Ваши задачи:")
+            for i, task in enumerate(tasks, start=1):
+                print(f"{i}. {task}")
+                
+    elif choice == "2":
+        desc = input("Введите описание задачи: ")
+        tasks.append(desc)
+        print("Задача добавлена!")
+        
+    elif choice == "3":
+        if not tasks:
+            print("Список задач пуст.")
+        else:
+            print("Ваши задачи:")
+            for i, task in enumerate(tasks, start=1):
+                print(f"{i}. {task}")
+            try:
+                num = int(input("Какую задачу выполнили? "))
+                if 1 <= num <= len(tasks):
+                    removed = tasks.pop(num - 1)
+                    print(f'Задача "{removed}" удалена!')
+                else:
+                    print("Неверный номер задачи.")
+            except ValueError:
+                print("Введите корректное число.")
+                
+    elif choice == "4":
+        print("Выход из программы.")
+        break
+    else:
+        print("Некорректный выбор. Введите от 1 до 4.")
+
+# 4)
+temperatures = [15, 18, 12, 20, 16, 14, 19, 17, 13, 21, 15, 16, 18, 20]
+
+max_temp = max(temperatures)
+min_temp = min(temperatures)
+avg_temp = sum(temperatures) / len(temperatures)
+above_avg_days = sum(1 for t in temperatures if t > avg_temp)
+sorted_temps = sorted(temperatures)
+fahrenheit_temps = [round(c * 9 / 5 + 32, 1) for c in temperatures]
+
+print(f"Температуры: {temperatures}")
+print(f"Максимальная: {max_temp}°C")
+print(f"Минимальная: {min_temp}°C")
+print(f"Средняя: {avg_temp:.1f}°C")
+print(f"Дней выше средней: {above_avg_days}")
+print(f"Отсортированные по возрастанию: {sorted_temps}")
+print(f"В Фаренгейтах: {fahrenheit_temps}")
+
+# 5)
+import string
+
+print("Введите текст (для завершения введите пустую строку):")
+lines = []
+while True:
+    line = input()
+    if line == "":
+        break
+    lines.append(line)
+
+full_text = " ".join(lines)
+
+for punct in string.punctuation + "«»—":
+    full_text = full_text.replace(punct, "")
+
+words = full_text.lower().split()
+
+if not words:
+    print("Текст не содержит слов.")
+else:
+    longest_word = max(words, key=len)
+    shortest_word = min(words, key=len)
+    avg_length = sum(len(w) for w in words) / len(words)
+    
+    # Подсчет частоты слов
+    freq_dict = {}
+    for w in words:
+        freq_dict[w] = freq_dict.get(w, 0) + 1
+        
+    top_5 = sorted(freq_dict.items(), key=lambda item: item[1], reverse=True)[:5]
+    
+    print(f"\nСамое длинное слово: {longest_word}")
+    print(f"Самое короткое слово: {shortest_word}")
+    print(f"Средняя длина: {avg_length:.1f}")
+    print(f"Топ-5 слов: {top_5}")
+
+# 6)
+import random
+
+def print_field(field):
+    print("   0  1  2")
+    for idx, row in enumerate(field):
+        display_row = ["_" if cell == " " else cell for cell in row]
+        print(f"{idx}  {'  '.join(display_row)}")
+    print()
+
+def check_winner(field, player):
+    # Проверка строк и столбцов
+    for i in range(3):
+        if all(field[i][j] == player for j in range(3)):
+            return True
+        if all(field[j][i] == player for j in range(3)):
+            return True
+    # Проверка диагоналей
+    if all(field[i][i] == player for i in range(3)):
+        return True
+    if all(field[i][2 - i] == player for i in range(3)):
+        return True
+    return False
+
+def is_draw(field):
+    return all(cell != " " for row in field for cell in row)
+
+field = [[' ', ' ', ' '],
+         [' ', ' ', ' '],
+         [' ', ' ', ' ']]
+
+mode = input("Выберите режим (1 - два игрока, 2 - против компьютера): ")
+current_player = "X"
+
+print_field(field)
+
+while True:
+    if mode == "2" and current_player == "O":
+        empty_cells = [(r, c) for r in range(3) for c in range(3) if field[r][c] == " "]
+        row, col = random.choice(empty_cells)
+        print(f"Ход компьютера O: {row},{col}")
+    else:
+        move = input(f"Ход игрока {current_player} (строка,столбец): ")
+        try:
+            parts = move.replace(" ", ",").split(",")
+            parts = [p for p in parts if p != ""]
+            row, col = int(parts[0]), int(parts[1])
+            if not (0 <= row <= 2 and 0 <= col <= 2):
+                print("Координаты должны быть от 0 до 2!")
+                continue
+            if field[row][col] != " ":
+                print("Эта клетка уже занята!")
+                continue
+        except (ValueError, IndexError):
+            print("Неверный формат! Введите через запятую, например: 1,1")
+            continue
+
+    field[row][col] = current_player
+    print_field(field)
+
+    if check_winner(field, current_player):
+        print(f"Победил игрок {current_player}!")
+        break
+    if is_draw(field):
+        print("Ничья!")
+        break
+
+    current_player = "O" if current_player == "X" else "X"
