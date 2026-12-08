@@ -1,0 +1,51 @@
+def greet_user(name):
+    print(f"Привет, {name}!")
+
+
+greet_user("Алиса")
+
+# 2
+def simple_calculator(num1, num2, operator):
+    if operator == '+':
+        return num1 + num2
+    elif operator == '-':
+        return num1 - num2
+    elif operator == '*':
+        return num1 * num2
+    elif operator == '/':
+        if num2 == 0:
+            return "Ошибка: деление на ноль"
+        return num1 / num2
+    else:
+        return "Неизвестный оператор"
+
+
+result = simple_calculator(10, 5, '*')
+print(result)
+
+# 3
+def power(number, exponent=2):
+    return number ** exponent
+
+
+print(power(3, 3))
+print(power(5))
+
+# 4
+def find_max(a, b):
+    if a > b:
+        return a
+    return b
+
+
+max_num = find_max(101, 25)
+print(max_num)
+
+# 5
+def display_user_profile(name, age, city):
+    print(f"Имя: {name}")
+    print(f"Возраст: {age}")
+    print(f"Город: {city}")
+
+
+display_user_profile(age=28, name="Иван", city="Москва")
