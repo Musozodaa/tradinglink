@@ -1,0 +1,133 @@
+fruits = {
+    "яблок": 5,
+    "бананов": 3,
+    "апельсинов": 10,
+    "арбузов": 33
+}
+
+for fruit, count in fruits.items():
+    print(f"За прилавком есть {count} {fruit}")
+
+# Продали 2 яблока
+fruits["яблок"] -= 2
+
+# Ашот Похититель Арбузов украл все арбузы
+fruits["арбузов"] = 0
+
+print("\nПосле происшествий:")
+for fruit, count in fruits.items():
+    print(f"За прилавком осталось {count} {fruit}")
+
+# 2
+
+text = input("Введите строку: ").lower()
+char_count = {}
+
+for char in text:
+    char_count[char] = char_count.get(char, 0) + 1
+
+print(char_count)
+
+# 3
+
+phone_book = {
+    "Али": "+79001112233",
+    "Мария": "+79004445566",
+    "Иван": "+79007778899"
+}
+
+while True:
+    print("\nВыберите действие:")
+    print("1 - Показать все контакты")
+    print("2 - Добавить контакт")
+    print("3 - Удалить контакт")
+    print("4 - Выйти")
+    
+    choice = input("Ваш выбор: ")
+    
+    if choice == "1":
+        if not phone_book:
+            print("Телефонная книга пуста.")
+        else:
+            for name, phone in phone_book.items():
+                print(f"{name}: {phone}")
+                
+    elif choice == "2":
+        name = input("Введите имя контакта: ")
+        if name in phone_book:
+            print("Контакт с подобным именем уже есть.")
+        else:
+            phone = input("Введите номер телефона: ")
+            phone_book[name] = phone
+            print("Контакт добавлен.")
+            
+    elif choice == "3":
+        name = input("Введите имя контакта для удаления: ")
+        if name in phone_book:
+            del phone_book[name]
+            print("Контакт удалён.")
+        else:
+            print("Такого контакта не существует.")
+            
+    elif choice == "4":
+        print("Выход из программы.")
+        exit()
+    else:
+        print("Некорректный ввод. Введите число от 1 до 4.")
+
+
+# 4
+products = {
+    "Ноутбук": {"price": 50000, "sold": 15},
+    "Мышь": {"price": 1000, "sold": 45},
+    "Клавиатура": {"price": 2500, "sold": 30},
+    "Монитор": {"price": 30000, "sold": 8}
+}
+
+most_sold_product = ""
+max_sold = -1
+
+total_revenue = 0
+
+best_revenue_product = ""
+max_revenue = -1
+
+for name, info in products.items():
+    sold = info["sold"]
+    price = info["price"]
+    revenue = price * sold
+    
+    total_revenue += revenue
+    
+    if sold > max_sold:
+        max_sold = sold
+        most_sold_product = name
+        
+    if revenue > max_revenue:
+        max_revenue = revenue
+        best_revenue_product = name
+
+print(f"Самый продаваемый товар: {most_sold_product} (продано {max_sold} шт.)")
+print(f"Общая выручка магазина: {total_revenue}")
+print(f"Товар с наибольшей выручкой: {best_revenue_product} ({max_revenue})")
+
+# 5
+
+import string
+
+word_stats = {}
+print("Введите текст (для завершения введите пустую строку):")
+
+while True:
+    line = input()
+    if line == "":
+        break
+    
+    for punct in string.punctuation:
+        line = line.replace(punct, "")
+        
+    words = line.lower().split()
+    for word in words:
+        word_stats[word] = word_stats.get(word, 0) + 1
+
+print(f"Статистика слов: {word_stats}")
