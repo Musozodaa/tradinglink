@@ -1,0 +1,146 @@
+def sum_numbers(*args: int | float) -> int | float:
+    """
+    Вычисляет сумму произвольного количества числовых аргументов.
+
+    Args:
+        *args (int | float): Произвольное количество чисел для суммирования.
+
+    Returns:
+        int | float: Сумма переданных чисел.
+    """
+    return sum(args)
+
+
+print(sum_numbers(1, 2, 3, 4, 5))
+#  2
+def build_user_profile(user_id: int, **kwargs) -> dict:
+    """
+    Формирует словарь с профилем пользователя на основе ID и дополнительных полей.
+
+    Args:
+        user_id (int): Уникальный идентификатор пользователя.
+        **kwargs: Произвольные именованные аргументы с информацией о пользователе.
+
+    Returns:
+        dict: Словарь, объединяющий user_id и переданные данные.
+    """
+    profile = {"user_id": user_id}
+    profile.update(kwargs)
+    return profile
+
+
+profile = build_user_profile(101, name="Анна", status="online", email="anna@example.com")
+print(profile)
+
+# 3
+def calc_avg(numbers: list[int | float]) -> float:
+    """
+    Вычисляет среднее арифметическое элементов списка чисел.
+
+    Args:
+        numbers (list[int | float]): Список числовых значений.
+
+    Returns:
+        float: Среднее арифметическое элементов или 0.0, если список пуст.
+    """
+    if not numbers:
+        return 0.0
+
+    return sum(numbers) / len(numbers)
+
+
+def fmt_fio(parts: list[str], capitalize: bool = True) -> str:
+    """
+    Объединяет части ФИО в одну строку с возможностью приведения к заглавным буквам.
+
+    Args:
+        parts (list[str]): Список строк, содержащий фамилию, имя и отчество.
+        capitalize (bool, optional): Если True, каждое слово начинается с заглавной буквы. По умолчанию True.
+
+    Returns:
+        str: Отформатированная строка с ФИО.
+    """
+    fio = " ".join(parts)
+
+    if capitalize:
+        return fio.title()
+
+    return fio
+
+
+def filter_scores(data_dict: dict[str, int | float], min_value: int | float) -> dict[str, int | float]:
+    """
+    Фильтрует словарь оценок, оставляя только записи со значением не ниже минимального.
+
+    Args:
+        data_dict (dict[str, int | float]): Словарь, где ключ — название предмета, значение — балл.
+        min_value (int | float): Минимальный проходной балл.
+
+    Returns:
+        dict[str, int | float]: Новый словарь с отфильтрованными записями.
+    """
+    result = {}
+
+    for key, value in data_dict.items():
+        if value >= min_value:
+            result[key] = value
+
+    return result
+
+
+
+print(calc_avg([10, 20, 30, 40]))
+
+print(fmt_fio(["петров", "иван", "сергеевич"]))
+print(fmt_fio(["сидорова", "анна", "валерьевна"], capitalize=False))
+
+scores = {"math": 95, "history": 78, "english": 88, "art": 92}
+print(filter_scores(scores, 90))
+
+# 4
+call_counter = 0
+
+
+def increment_counter() -> None:
+    """
+    Увеличивает глобальный счетчик вызовов call_counter на 1.
+    """
+    global call_counter
+    call_counter += 1
+
+
+increment_counter()
+increment_counter()
+increment_counter()
+print(call_counter)
+
+
+# 5
+def format_report(report_title: str, *data: str, **properties) -> None:
+    """
+    Выводит отформатированный отчет с пунктами данных и метаданными.
+
+    Args:
+        report_title (str): Заголовок отчета.
+        *data (str): Пункты с данными отчета.
+        **properties: Дополнительные свойства и метаданные (ключ-значение).
+    """
+    print(f"--- Отчет: {report_title} ---")
+    print("Данные:")
+    for item in data:
+        print(f" - {item}")
+
+    print("\nСвойства:")
+    for key, value in properties.items():
+        print(f" - {key}: {value}")
+    print("-" * 30)
+
+
+format_report(
+    "Ежедневный отчет",
+    "Продажи выросли на 10%",
+    "Новых клиентов: 5",
+    author="Сидоров А.В.",
+    date="2025-11-04"
+)
+
